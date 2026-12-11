@@ -567,7 +567,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
     var radius=0,tileWidth=0,active=false,raf=0,lastFrame=0;
     function buildSphere(){
       sphere.replaceChildren();tileRecords=[];
-      radius=Math.max(190,Math.min(window.innerWidth*.26,300));
+      var cssRadius=getComputedStyle(stage.closest('.dome-section')).getPropertyValue('--dome-radius').trim();
+      radius=parseFloat(cssRadius)||Math.max(190,Math.min(window.innerWidth*.26,300));
       tileWidth=.82*(2*Math.PI*radius/14);
       var smallScreen=window.innerWidth<700;
       var keepCount=smallScreen?36:50;
