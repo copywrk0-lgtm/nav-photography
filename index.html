@@ -566,15 +566,15 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       if(index===2)return; /* Exclude the near-black silhouette image from every tile pool. */
       crops.push({src:src,scale:1,origin:'50% 50%',photo:index});
       var details=[
+        [{scale:1.4,origin:'28% 38%'},{scale:1.4,origin:'72% 68%'}],
+        [{scale:1.4,origin:'34% 72%'},{scale:1.4,origin:'72% 32%'}],
         [{scale:1.4,origin:'50% 50%'},{scale:1.4,origin:'50% 50%'}],
-        [{scale:1.4,origin:'50% 50%'},{scale:1.4,origin:'50% 50%'}],
-        [{scale:1.4,origin:'50% 50%'},{scale:1.4,origin:'50% 50%'}],
-        [{scale:1.4,origin:'50% 50%'},{scale:1.4,origin:'50% 50%'}],
-        [{scale:1.4,origin:'50% 50%'},{scale:1.4,origin:'50% 50%'}],
-        [{scale:1.4,origin:'50% 50%'},{scale:1.4,origin:'50% 50%'}],
-        [{scale:1.4,origin:'50% 50%'},{scale:1.4,origin:'50% 50%'}],
-        [{scale:1.4,origin:'50% 50%'},{scale:1.4,origin:'50% 50%'}],
-        [{scale:1.4,origin:'50% 50%'},{scale:1.4,origin:'50% 50%'}]
+        [{scale:1.4,origin:'35% 35%'},{scale:1.4,origin:'70% 70%'}],
+        [{scale:1.4,origin:'35% 30%'},{scale:1.4,origin:'68% 68%'}],
+        [{scale:1.4,origin:'30% 42%'},{scale:1.4,origin:'72% 64%'}],
+        [{scale:1.4,origin:'30% 35%'},{scale:1.4,origin:'70% 68%'}],
+        [{scale:1.4,origin:'30% 35%'},{scale:1.4,origin:'70% 68%'}],
+        [{scale:1.4,origin:'30% 35%'},{scale:1.4,origin:'70% 68%'}]
       ][index];
       details.forEach(function(detail){crops.push({src:src,scale:detail.scale,origin:detail.origin,photo:index})});
     });
