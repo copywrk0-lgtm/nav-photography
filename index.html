@@ -274,7 +274,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 .dome-tile img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:var(--tile-filter);opacity:1;transform:scale(var(--crop-scale,1));transform-origin:var(--crop-origin,50% 50%);box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .4s ease}
 .dome-tile.is-developed img,.dome-tile:hover img{filter:none}
 @media(prefers-reduced-motion:reduce){.dome-tile img{transition:none!important}.dome-hint{transition:none}.dome-sphere{will-change:auto}}
-@media(max-width:699px){.dome-section{--dome-radius:340px;height:72svh;min-height:520px;padding:0;gap:0}.dome-heading{width:calc(100% - 28px);padding-top:8px}.dome-heading h2{font-size:clamp(2.15rem,9vw,3.35rem)}.dome-heading .sub{font-size:.8rem}.dome-hint{margin-top:8px;font-size:.54rem}.dome-stage{flex:1 1 0;min-height:0;perspective:680px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}.dome-sphere{top:calc(50% + 12px)}.dome-tile{width:calc(3.14 * var(--dome-radius) / var(--dome-segments) * 2);height:calc(3.14 * var(--dome-radius) / var(--dome-segments) * 2);max-width:calc(3.14 * var(--dome-radius) / var(--dome-segments) * 2);max-height:calc(3.14 * var(--dome-radius) / var(--dome-segments) * 2);border-radius:16px;overflow:hidden}.dome-tile .ph{position:absolute;inset:8px;width:auto;height:auto;border-radius:16px;overflow:hidden}.dome-tile .ph::after{border-radius:16px}.dome-tile img{width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden}}
+@media(max-width:699px){.dome-section{--dome-radius:340px;height:72svh;min-height:520px;padding:0;gap:0}.dome-heading{width:calc(100% - 28px);padding-top:8px}.dome-heading h2{font-size:clamp(2.15rem,9vw,3.35rem)}.dome-heading .sub{font-size:.8rem}.dome-hint{margin-top:8px;font-size:.54rem}.dome-stage{flex:1 1 0;min-height:0;perspective:680px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}.dome-sphere{top:50%;transform-style:preserve-3d}.dome-tile{border-radius:12px;overflow:hidden}.dome-tile .ph{position:absolute;inset:0;width:auto;height:auto;border-radius:12px;overflow:hidden}.dome-tile .ph::after{border-radius:12px}.dome-tile img{width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden}}
 
 /* Contact image mosaic reveal — scoped to this image only */
 .contact-pixel-frame{position:relative;isolation:isolate}
@@ -583,21 +583,21 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
     var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var rotX=0,rotY=0,velX=0,velY=0,dragging=false,moved=false,pointerId=null,pointerTarget=null;
     var lastX=0,lastY=0,lastTime=0,startX=0,startY=0,tappedTile=null;
-    var columnCount=33,angleStep=360/33;
+    var columnCount=33,angleStep=360/33,narrowLayout=window.innerWidth<700;
     function buildSphere(){
       sphere.replaceChildren();tileRecords=[];
-      var narrow=window.innerWidth<700;
-      columnCount=narrow?28:33;angleStep=360/columnCount;
-      radius=narrow?420:Math.max(420,Math.min(window.innerWidth*.44,720));
-      tileWidth=narrow?(3.14*radius/columnCount*2):(radius*.19*.88);
-      var rows=narrow?[-3*angleStep,-2*angleStep,-angleStep,0,angleStep,2*angleStep,3*angleStep]:desktopRows;
+      narrowLayout=window.innerWidth<700;
+      var narrow=narrowLayout;
+      columnCount=narrow?9:33;angleStep=360/columnCount;
+      radius=narrow?0:Math.max(420,Math.min(window.innerWidth*.44,720));
+      tileWidth=narrow?Math.min(58,(window.innerWidth-32)/7.2):(radius*.19*.88);
+      var rows=narrow?[-4,-3,-2,-1,0,1,2,3,4]:desktopRows;
       var tileCrops=narrow?crops.filter(function(crop){return crop.photo!==2}):crops;
-      rows.forEach(function(latitude,row){
-        var offset=row%2?angleStep/2:0;
+      rows.forEach(function(row,rowIndex){
+        var offset=narrow?(rowIndex%2?tileWidth*.56:0):(rowIndex%2?angleStep/2:0);
         for(var col=0;col<columnCount;col++){
-          var longitude=col*angleStep+offset;
-          /* Coprime row/column strides distribute all 27 crop variants. */
-          var cropIndex=(row*11+col*7)%tileCrops.length;
+          /* Coprime row/column strides distribute the available photo crops. */
+          var cropIndex=(rowIndex*11+col*7)%tileCrops.length;
           var crop=tileCrops[cropIndex];
           var tile=document.createElement('figure');tile.className='dome-tile';
           tile.setAttribute('aria-label','Open wedding photograph');
@@ -609,9 +609,18 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
           img.style.setProperty('--crop-scale',narrow?Math.min(crop.scale,1.4):crop.scale);
           img.style.setProperty('--crop-origin',crop.origin);
           photo.appendChild(img);tile.appendChild(photo);
-          tile.style.transform='translate(-50%,-50%) rotateY('+longitude+'deg) rotateX('+(-latitude)+'deg) translateZ('+(-radius)+'px)';
+          var mobileX=(col-(columnCount-1)/2)*(tileWidth*1.13)+offset;
+          var mobileY=(rowIndex-(rows.length-1)/2)*(tileWidth*1.2);
+          var sideTilt=(col-(columnCount-1)/2)*-1.5;
+          if(narrow){
+            tile.style.transform='translate(-50%,-50%) translate3d('+mobileX+'px,'+mobileY+'px,0) rotateY('+sideTilt+'deg)';
+          }else{
+            var longitude=col*angleStep+offset;
+            var latitude=row*12.5;
+            tile.style.transform='translate(-50%,-50%) rotateY('+longitude+'deg) rotateX('+(-latitude)+'deg) translateZ('+(-radius)+'px)';
+          }
           sphere.appendChild(tile);
-          tileRecords.push({element:tile,longitude:longitude,latitude:latitude,photoIndex:crop.photo,cropIndex:cropIndex});
+          tileRecords.push({element:tile,longitude:narrow?0:col*angleStep+offset,latitude:narrow?0:row*12.5,mobileX:narrow?mobileX:0,photoIndex:crop.photo,cropIndex:cropIndex});
         }
       });
       sphere.style.setProperty('--dome-radius',radius+'px');
@@ -629,10 +638,11 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
     function render(){
       var frontIndex=-1,frontScore=-Infinity;
       tileRecords.forEach(function(record,index){
-        var score=dotToView(record);
-        var visible=score>=Math.cos((window.innerWidth<700?74:80)*Math.PI/180);
+        var score=narrowLayout?1:dotToView(record);
+        var visible=narrowLayout||score>=Math.cos(80*Math.PI/180);
         record.element.style.visibility=visible?'visible':'hidden';
-        record.element.style.setProperty('--dome-edge-shade',(.55*(1-Math.max(0,Math.min(1,score)))).toFixed(3));
+        var shade=narrowLayout?Math.min(.2,Math.abs(record.mobileX)/(window.innerWidth*.9)*.2):(.55*(1-Math.max(0,Math.min(1,score))));
+        record.element.style.setProperty('--dome-edge-shade',shade.toFixed(3));
         if(score>frontScore){frontScore=score;frontIndex=index}
       });
       tileRecords.forEach(function(record,index){
@@ -670,7 +680,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       var dx=e.clientX-lastX,dy=e.clientY-lastY;
       if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>5){moved=true;if(hint)hint.classList.add('is-hidden')}
       var now=performance.now(),elapsed=Math.max(1,now-lastTime);
-      rotY+=dx*.22;rotX=Math.max(-14,Math.min(14,rotX-dy*.18));
+      if(narrowLayout){rotY=Math.max(-28,Math.min(28,rotY+dx*.12));rotX=Math.max(-4,Math.min(4,rotX-dy*.05));}
+      else{rotY+=dx*.22;rotX=Math.max(-14,Math.min(14,rotX-dy*.18));}
       velY=(dx*.22)/elapsed;velX=(-dy*.18)/elapsed;
       lastX=e.clientX;lastY=e.clientY;lastTime=now;
       render();if(moved)e.preventDefault();
