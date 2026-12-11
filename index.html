@@ -590,7 +590,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       columnCount=narrow?16:33;angleStep=360/columnCount;
       radius=narrow?340:Math.max(420,Math.min(window.innerWidth*.44,720));
       tileWidth=narrow?(2*Math.PI*radius/columnCount*.84):(radius*.19*.88);
-      var rows=narrow?[-18,-6,6,18]:desktopRows;
+      var rows=narrow?[-27,-9,9,27]:desktopRows;
       var tileCrops=narrow?crops.filter(function(crop){return crop.photo!==2}):crops;
       rows.forEach(function(latitude,row){
         var offset=row%2?angleStep/2:0;
