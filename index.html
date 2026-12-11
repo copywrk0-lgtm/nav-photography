@@ -587,13 +587,13 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
     function buildSphere(){
       sphere.replaceChildren();tileRecords=[];
       var narrow=window.innerWidth<700;
-      columnCount=narrow?16:33;angleStep=360/columnCount;
+      columnCount=narrow?24:33;angleStep=360/columnCount;
       radius=narrow?340:Math.max(420,Math.min(window.innerWidth*.44,720));
       tileWidth=narrow?(2*Math.PI*radius/columnCount*.84):(radius*.19*.88);
-      var rows=narrow?[-34,-11,11,34]:desktopRows;
+      var rows=narrow?[-228,-152,-76,0,76,152,228].map(function(y){return Math.asin(y/radius)*180/Math.PI;}):desktopRows;
       var tileCrops=narrow?crops.filter(function(crop){return crop.photo!==2}):crops;
       rows.forEach(function(latitude,row){
-        var offset=row%2?angleStep/2:0;
+        var offset=narrow?(row%2?angleStep/2:0):(latitude%2?angleStep/2:0);
         for(var col=0;col<columnCount;col++){
           var longitude=col*angleStep+offset;
           /* Coprime row/column strides distribute all 27 crop variants. */
