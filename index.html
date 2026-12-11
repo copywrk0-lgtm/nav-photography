@@ -631,7 +631,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       var frontIndex=-1,frontScore=-Infinity;
       tileRecords.forEach(function(record,index){
         var score=dotToView(record);
-        var visible=score>=Math.cos(80*Math.PI/180);if(narrow){var projectedX=Math.abs(Math.sin((record.longitude+rotY)*Math.PI/180))*radius;visible=visible&&projectedX+tileWidth*.48<window.innerWidth*.5-2;}
+        var visible=score>=Math.cos(80*Math.PI/180);
         record.element.style.visibility=visible?'visible':'hidden';
         var edgeShade=narrow?Math.min(.24,Math.abs(Math.sin((record.longitude+rotY)*Math.PI/180))*.24):(.55*(1-Math.max(0,Math.min(1,score))));
         record.element.style.setProperty('--dome-edge-shade',edgeShade.toFixed(3));
