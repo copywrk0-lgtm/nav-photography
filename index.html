@@ -258,20 +258,20 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph img{transition:none}}
 
 /* Dome Gallery — refined inner-sphere view; scoped to this section */
-.dome-section{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;height:85vh;min-height:560px;padding:26px 0 30px;overflow:hidden;background:var(--ink)}
+.dome-section{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;height:80vh;min-height:560px;padding:20px 0 0;overflow:hidden;background:var(--ink)}
 .dome-heading{position:relative;z-index:3;flex:0 0 auto;width:min(100% - 32px,760px);margin:0 auto;text-align:center}
 .dome-heading h2{font:500 clamp(2.2rem,5vw,4.4rem)/1.02 var(--serif);letter-spacing:-.045em;margin:0 0 8px;color:var(--cream)}
 .dome-heading .sub{max-width:48ch;margin:0 auto;color:var(--mute);font-size:.88rem}
 .dome-hint{display:flex;justify-content:center;align-items:center;gap:9px;margin:10px 0 0;color:rgba(243,230,220,.58);font:500 .6rem/1 var(--sans);letter-spacing:.2em;pointer-events:none;opacity:1;transform:translateY(0);transition:opacity .35s ease,transform .35s ease}
 .dome-hint span{font-size:1rem;color:var(--terra)}
 .dome-hint.is-hidden{opacity:0;transform:translateY(-5px)}
-.dome-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;margin:0;padding:28px 0;overflow:hidden;perspective:900px;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;isolation:isolate;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%),radial-gradient(ellipse 60% 70% at 50% 50%,#000 55%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%),radial-gradient(ellipse 60% 70% at 50% 50%,#000 55%,transparent 100%);mask-composite:intersect}
+.dome-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden;perspective:900px;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;isolation:isolate;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%),radial-gradient(ellipse 62% 82% at 50% 50%,#000 58%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%),radial-gradient(ellipse 62% 82% at 50% 50%,#000 58%,transparent 100%);mask-composite:intersect}
 .dome-stage.is-dragging{cursor:grabbing}
 .dome-sphere{--dome-radius:clamp(380px,48vw,640px);position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.dome-tile{position:absolute;left:0;top:0;width:clamp(140px,15vw,240px);aspect-ratio:3/4;margin:0;transform-style:preserve-3d;transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:zoom-in}
+.dome-tile{position:absolute;left:0;top:0;width:180px;aspect-ratio:3/4;margin:0;transform-style:preserve-3d;transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;cursor:zoom-in}
 .dome-tile .ph{display:block;width:100%;height:100%;overflow:hidden;margin:0;border:1px solid rgba(245,235,220,.15);border-radius:6px;background:var(--ink2);cursor:zoom-in}
-.dome-tile img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5px;filter:none;opacity:1;transform:none;box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
-@media(max-width:600px){.dome-section{height:85vh;min-height:540px;padding-top:22px;padding-bottom:24px}.dome-heading{width:calc(100% - 28px)}.dome-heading h2{font-size:clamp(2.15rem,9vw,3.35rem)}.dome-heading .sub{font-size:.8rem}.dome-hint{margin-top:8px;font-size:.54rem}.dome-stage{perspective:900px}.dome-sphere{--dome-radius:clamp(380px,48vw,640px)}.dome-tile{width:clamp(140px,38vw,170px)}}
+.dome-tile img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;filter:none;opacity:1;transform:none;box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media(max-width:600px){.dome-section{height:80vh;min-height:540px;padding-top:18px;padding-bottom:0}.dome-heading{width:calc(100% - 28px)}.dome-heading h2{font-size:clamp(2.15rem,9vw,3.35rem)}.dome-heading .sub{font-size:.8rem}.dome-hint{margin-top:8px;font-size:.54rem}.dome-stage{perspective:900px}}
 @media(prefers-reduced-motion:reduce){.dome-hint{transition:none}.dome-sphere{will-change:auto}}
 
 /* Contact image mosaic reveal — scoped to this image only */
@@ -554,64 +554,59 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
   }
 
 
-  /* Dome Gallery — three-row inner-sphere grid with live focal emphasis */
+  /* Dome Gallery — three-row inner-sphere grid with calculated angular spacing */
   (function(){
     var stage=document.getElementById('dome-stage'),sphere=document.getElementById('dome-sphere'),hint=document.getElementById('dome-hint');
     if(!stage||!sphere)return;
     var sources=['img/forehead-sm.jpg','img/rings-sm.jpg','img/bw-rings-sm.jpg','img/standing-sm.jpg','img/bride-eye-sm.jpg','img/walk-kiss-sm.jpg','img/groom-lean-sm.jpg','img/bride-lean-sm.jpg','img/bride-pose-sm.jpg'];
-    var columnCount=14,rowLats=[-19,0,19],step=360/columnCount,tileRecords=[];
-    /* Cyclic rows use a nine-image sequence with phase offsets. */
-    var rowPatterns=rowLats.map(function(_,row){return Array.from({length:columnCount},function(_,col){return (col*5+row*2)%sources.length})});
-    /* Resolve any same-image neighbours across the row seam and nearby rows. */
-    rowPatterns.forEach(function(pattern,row){
-      for(var col=0;col<columnCount;col++){
-        var candidate=pattern[col],tries=0;
-        function conflicts(value){
-          for(var k=1;k<=5;k++){
-            if(pattern[(col-k+columnCount)%columnCount]===value)return true;
-            if(pattern[(col+k)%columnCount]===value)return true;
-          }
-          if(row>0)for(var d=-1;d<=1;d++)if(rowPatterns[row-1][(col+d+columnCount)%columnCount]===value)return true;
-          return false;
-        }
-        while(conflicts(candidate)&&tries<9){candidate=(candidate+1)%9;tries++}
-        pattern[col]=candidate;
-      }
+    var columnCount=14,step=360/columnCount,stepRadians=step*Math.PI/180;
+    var viewportWidth=Math.max(document.documentElement.clientWidth,window.innerWidth||0);
+    var radius=Math.max(380,Math.min(viewportWidth*.48,640));
+    sphere.style.setProperty('--dome-radius',radius+'px');
+    var tileWidth=radius*stepRadians*.88;
+    var tileHeight=tileWidth*4/3;
+    var rowStepRadians=(tileHeight/radius)*1.12;
+    var rowStep=rowStepRadians*180/Math.PI;
+    var rowLats=[-rowStep,0,rowStep],tileRecords=[];
+    /* Nine-photo cycle: no horizontal repeats within five positions; row phases avoid adjacent-row matches. */
+    var rowPatterns=rowLats.map(function(_,row){
+      return Array.from({length:columnCount},function(_,col){return (col*5+row*3)%sources.length});
     });
     rowLats.forEach(function(latitude,row){
       for(var col=0;col<columnCount;col++){
         var photoIndex=rowPatterns[row][col],longitude=(col-Math.floor(columnCount/2))*step;
         var tile=document.createElement('figure');tile.className='dome-tile';tile.setAttribute('aria-label','Open wedding photograph');tile.dataset.photo=String(photoIndex);
+        tile.style.width=tileWidth+'px';
         var photo=document.createElement('div');photo.className='ph';
         var img=document.createElement('img');img.src=sources[photoIndex];img.alt='Wedding photograph';img.loading='lazy';img.decoding='async';img.draggable=false;
         photo.appendChild(img);tile.appendChild(photo);
-        tile.style.transform='rotateY('+longitude+'deg) rotateX('+(-latitude)+'deg) translateZ(calc(0px - var(--dome-radius)))';
+        tile.style.transform='rotateY('+longitude+'deg) rotateX('+(-latitude)+'deg) translateZ(-'+radius+'px)';
         sphere.appendChild(tile);tileRecords.push({element:tile,longitude:longitude,latitude:latitude,photoIndex:photoIndex});
       }
     });
-    /* The dark silhouette image (index 2) appears at most once in each row. */
+    /* Keep only one silhouette tile in each row. */
     rowPatterns.forEach(function(pattern,row){
       var seen=false;
-      for(var col=0;col<pattern.length;col++)if(pattern[col]===2){if(seen){pattern[col]=3;tileRecords[row*columnCount+col].photoIndex=3;tileRecords[row*columnCount+col].element.querySelector('img').src=sources[3]}seen=true}
+      for(var col=0;col<pattern.length;col++){
+        if(pattern[col]===2){
+          if(seen){
+            pattern[col]=3;
+            var record=tileRecords[row*columnCount+col];
+            record.photoIndex=3;record.element.dataset.photo='3';
+            record.element.querySelector('img').src=sources[3];
+          }
+          seen=true;
+        }
+      }
     });
 
     var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var rotX=0,rotY=0,velX=0,velY=0,dragging=false,moved=false,pointerId=null,pointerTarget=null;
     var lastX=0,lastY=0,lastTime=0,startX=0,startY=0,active=false,raf=0,lastFrame=0;
     function render(){
-      var angles=[];
       tileRecords.forEach(function(record){
-        var lon=(record.longitude+rotY)*Math.PI/180,lat=(record.latitude+rotX)*Math.PI/180;
-        var dot=Math.max(-1,Math.min(1,Math.cos(lat)*Math.cos(lon)));
-        record.angle=Math.acos(dot)*180/Math.PI;angles.push(record.angle);
-      });
-      var closest=Math.min.apply(null,angles);
-      tileRecords.forEach(function(record){
-        var angle=record.angle,opacity=angle<=35?1:Math.max(.4,1-((angle-35)/65)*.6);
-        var scale=1.12-.22*Math.min(1,angle/115);
-        if(angle===closest){opacity=1;scale=1.12}
-        record.element.style.opacity=String(opacity);
-        record.element.style.transform='rotateY('+record.longitude+'deg) rotateX('+(-record.latitude)+'deg) translateZ(calc(0px - var(--dome-radius))) scale('+scale+')';
+        record.element.style.opacity='1';
+        record.element.style.transform='rotateY('+record.longitude+'deg) rotateX('+(-record.latitude)+'deg) translateZ(-'+radius+'px)';
       });
       sphere.style.transform='rotateX('+rotX+'deg) rotateY('+rotY+'deg)';
     }
