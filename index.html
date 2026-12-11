@@ -627,6 +627,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       return z2;
     }
     function render(){
+      var narrow=window.innerWidth<700;
       var frontIndex=-1,frontScore=-Infinity;
       tileRecords.forEach(function(record,index){
         var score=dotToView(record);
