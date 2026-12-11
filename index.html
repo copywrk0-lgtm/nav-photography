@@ -265,7 +265,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 .dome-hint{display:flex;justify-content:center;align-items:center;gap:9px;margin:10px 0 0;color:rgba(243,230,220,.58);font:500 .6rem/1 var(--sans);letter-spacing:.2em;pointer-events:none;opacity:1;transform:translateY(0);transition:opacity .35s ease,transform .35s ease}
 .dome-hint span{font-size:1rem;color:var(--terra)}
 .dome-hint.is-hidden{opacity:0;transform:translateY(-5px)}
-.dome-stage{position:relative;flex:0 0 auto;width:100%;height:calc(var(--dome-radius) * 2 + 80px);margin:0;padding:0;overflow:visible;perspective:1600px;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;isolation:isolate;background:radial-gradient(ellipse 44% 46% at 50% 50%,rgba(224,113,74,.09) 0%,rgba(243,230,220,.025) 48%,transparent 78%)}
+.dome-stage{position:relative;flex:0 0 auto;width:100%;height:calc(var(--dome-radius) * 2 + 80px);margin:0;padding:0;overflow:visible;perspective:1600px;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;isolation:isolate;background:radial-gradient(ellipse 44% 46% at 50% 50%,rgba(224,113,74,.09) 0%,rgba(243,230,220,.025) 48%,transparent 78%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%)}
 .dome-stage.is-dragging{cursor:grabbing}
 .dome-sphere{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .dome-tile{position:absolute;left:0;top:0;width:calc(var(--dome-radius) * 0.82 * 6.283185 / 14);height:calc(var(--dome-radius) * 0.82 * 6.283185 / 14 * 1.333333);margin:0;transform-style:preserve-3d;transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;cursor:zoom-in;opacity:1}
@@ -563,7 +563,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
     var stage=document.getElementById('dome-stage'),sphere=document.getElementById('dome-sphere'),hint=document.getElementById('dome-hint');
     if(!stage||!sphere)return;
     var sources=['img/forehead-sm.jpg','img/rings-sm.jpg','img/bw-rings-sm.jpg','img/standing-sm.jpg','img/bride-eye-sm.jpg','img/walk-kiss-sm.jpg','img/groom-lean-sm.jpg','img/bride-lean-sm.jpg','img/bride-pose-sm.jpg'];
-    var latitudes=[-64,-32,0,32,64],counts=[6,12,14,12,6],tileRecords=[];
+    var latitudes=[-48,-24,0,24,48],counts=[6,12,14,12,6],tileRecords=[];
     var radius=0,tileWidth=0,active=false,raf=0,lastFrame=0;
     function buildSphere(){
       sphere.replaceChildren();tileRecords=[];
