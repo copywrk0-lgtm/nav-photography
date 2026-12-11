@@ -1,18 +1,16 @@
-# Capture_by_Nav — portfolio demo
+# Capture by Nav — portfolio
 
-A responsive, static portfolio concept for Nav Photography, built with plain HTML, CSS and JavaScript.
+Static portfolio website for Capture by Nav, wedding and pre-wedding photography and videography in Punjab.
 
-## Run locally
-Open `index.html` in a browser, or serve this folder with any static server.
+## Features
+- Camera-shutter intro
+- Cinematic hero and swipeable black-and-white-to-colour film strip
+- Video reel with sound toggle
+- Full-screen photo viewer
+- Services section
+- WhatsApp enquiry form with shoot type, date and city
 
-## Deploy
-This folder can be imported into Vercel as a static project. No build command is required; set the output directory to `.`.
+## Deployment
+Static site. Serve from repository root; no build command required.
 
-## Included
-- Curated Instagram photographs supplied for this demo
-- Corrected wedding film at `assets/wedding-film.mp4`
-- Responsive layout, mobile navigation, WhatsApp enquiry links
-- Sections for stories, films, services, about and contact
-
-## Before launch
-Confirm the business name/wordmark, service wording, location coverage, social links, image permissions, and the final WhatsApp number with Nav. The portfolio intentionally contains no invented testimonials or client statistics.
+The reel video is served from `video/reel.mp4`. The uploaded reel was replaced with the corrected 1280×720 video export.
