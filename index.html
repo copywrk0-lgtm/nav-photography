@@ -335,7 +335,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
   position:absolute;
   left:0;
   top:0;
-  width:clamp(76px,18vw,240px);
+  width:clamp(100px,34vw,420px);
   aspect-ratio:3/4;
   margin:0;
   transform-style:preserve-3d;
@@ -386,7 +386,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
   .dome-hint{margin-top:8px;font-size:.54rem}
   .dome-stage{perspective:900px}
   .dome-sphere{--dome-radius:110vw;--dome-depth:-110vw}
-  .dome-tile{width:clamp(76px,18vw,108px)}
+  .dome-tile{width:clamp(100px,34vw,136px)}
 }
 @media(prefers-reduced-motion:reduce){
   .dome-hint{transition:none}
@@ -703,7 +703,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
     rows.forEach(function(row,rowIndex){
       var currentRow=[];
       for(var col=0;col<row.count;col++){
-        var lon=-180+(360/row.count)*col+(rowIndex%2)*(180/row.count);
+        var span=(row.count-1)*20;
+        var lon=-span/2+((span/(row.count-1))*col)+(rowIndex%2)*10;
         var nearestAbove=null,nearestDistance=Infinity;
         previousRow.forEach(function(previous){
           var distance=angleDistance(lon,previous.lon);
@@ -713,7 +714,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
         var candidate=(rowIndex*2+col*3)%sources.length;
         var attempts=0;
         while(attempts<sources.length&&(
-          (col>0&&candidate===currentRow[col-1].photoIndex)||
+          currentRow.some(function(placed){return placed.photoIndex===candidate})||
           (nearestAbove&&candidate===nearestAbove.photoIndex)
         )){
           candidate=(candidate+1)%sources.length;
