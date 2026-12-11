@@ -609,11 +609,15 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
           img.style.setProperty('--crop-scale',narrow?Math.min(crop.scale,1.4):crop.scale);
           img.style.setProperty('--crop-origin',crop.origin);
           photo.appendChild(img);tile.appendChild(photo);
-          var mobileX=(col-(columnCount-1)/2)*(tileWidth*1.13)+offset;
+          var mobileColumn=col-(columnCount-1)/2;
+          var mobileAngle=mobileColumn*7.2;
+          var mobileArc=440;
+          var mobileX=narrow?Math.sin(mobileAngle*Math.PI/180)*mobileArc+offset:0;
+          var mobileZ=narrow?mobileArc*(Math.cos(mobileAngle*Math.PI/180)-1):0;
           var mobileY=(rowIndex-(rows.length-1)/2)*(tileWidth*1.2);
-          var sideTilt=(col-(columnCount-1)/2)*-1.5;
+          var sideTilt=-mobileAngle;
           if(narrow){
-            tile.style.transform='translate(-50%,-50%) translate3d('+mobileX+'px,'+mobileY+'px,0) rotateY('+sideTilt+'deg)';
+            tile.style.transform='translate(-50%,-50%) translate3d('+mobileX+'px,'+mobileY+'px,'+mobileZ+'px) rotateY('+sideTilt+'deg)';
           }else{
             var longitude=col*angleStep+offset;
             var latitude=row*12.5;
@@ -654,7 +658,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       raf=0;if(!active)return;
       var dt=lastFrame?Math.min(32,time-lastFrame):16;lastFrame=time;
       if(!dragging){
-        rotY+=velY*dt;rotX=Math.max(-14,Math.min(14,rotX+velX*dt));
+        if(narrowLayout){rotY=Math.max(-70,Math.min(70,rotY+velY*dt));rotX=Math.max(-5,Math.min(5,rotX+velX*dt));}
+        else{rotY+=velY*dt;rotX=Math.max(-14,Math.min(14,rotX+velX*dt));}
         velX*=Math.pow(.91,dt/16);velY*=Math.pow(.93,dt/16);
         if(!reduceMotion&&Math.abs(velX)<.0015&&Math.abs(velY)<.0015)rotY+=.0025*dt;
       }
@@ -680,7 +685,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       var dx=e.clientX-lastX,dy=e.clientY-lastY;
       if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>5){moved=true;if(hint)hint.classList.add('is-hidden')}
       var now=performance.now(),elapsed=Math.max(1,now-lastTime);
-      if(narrowLayout){rotY=Math.max(-28,Math.min(28,rotY+dx*.12));rotX=Math.max(-4,Math.min(4,rotX-dy*.05));}
+      if(narrowLayout){rotY=Math.max(-70,Math.min(70,rotY+dx*.32));rotX=Math.max(-5,Math.min(5,rotX-dy*.08));}
       else{rotY+=dx*.22;rotX=Math.max(-14,Math.min(14,rotX-dy*.18));}
       velY=(dx*.22)/elapsed;velX=(-dy*.18)/elapsed;
       lastX=e.clientX;lastY=e.clientY;lastTime=now;
