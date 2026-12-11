@@ -258,7 +258,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph img{transition:none}}
 
 /* Dome Gallery — inside-view immersive photo dome */
-.dome-section{--dome-radius:clamp(420px,44vw,720px);position:relative;display:flex;flex-direction:column;gap:4px;width:100%;height:78vh;min-height:620px;padding:22px 0 0;overflow:hidden;background:var(--ink)}
+.dome-section{--dome-radius:clamp(420px,44vw,720px);--tile-filter:grayscale(1) contrast(1.1);position:relative;display:flex;flex-direction:column;gap:4px;width:100%;height:78vh;min-height:620px;padding:22px 0 0;overflow:hidden;background:var(--ink)}
 .dome-heading{position:relative;z-index:3;flex:0 0 auto;width:min(100% - 32px,760px);margin:0 auto;text-align:center}
 .dome-heading h2{font:500 clamp(2.2rem,5vw,4.4rem)/1.02 var(--serif);letter-spacing:-.045em;margin:0 0 8px;color:var(--cream)}
 .dome-heading .sub{max-width:48ch;margin:0 auto;color:var(--mute);font-size:.88rem}
@@ -271,7 +271,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 .dome-tile{position:absolute;left:0;top:0;width:calc(var(--dome-radius) * .19 * .88);height:calc(var(--dome-radius) * .19 * .88 * 1.2);margin:0;overflow:hidden;transform-style:preserve-3d;transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;cursor:zoom-in;visibility:hidden;will-change:transform}
 .dome-tile .ph{position:relative;display:block;width:100%;height:100%;overflow:hidden;margin:0;border:0;border-radius:12px;background:#17110f;cursor:zoom-in;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .dome-tile .ph::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:rgba(13,10,9,var(--dome-edge-shade,0));opacity:1}
-.dome-tile img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:var(--tile-filter,grayscale(1) contrast(1.1));opacity:1;transform:scale(var(--crop-scale,1));transform-origin:var(--crop-origin,50% 50%);box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .4s ease}
+.dome-tile img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:var(--tile-filter);opacity:1;transform:scale(var(--crop-scale,1));transform-origin:var(--crop-origin,50% 50%);box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .4s ease}
 .dome-tile.is-developed img,.dome-tile:hover img{filter:none}
 @media(prefers-reduced-motion:reduce){.dome-tile img{transition:none!important}.dome-hint{transition:none}.dome-sphere{will-change:auto}}
 @media(max-width:600px){.dome-section{--dome-radius:340px;height:78vh;min-height:560px;padding-top:18px}.dome-heading{width:calc(100% - 28px)}.dome-heading h2{font-size:clamp(2.15rem,9vw,3.35rem)}.dome-heading .sub{font-size:.8rem}.dome-hint{margin-top:8px;font-size:.54rem}}
