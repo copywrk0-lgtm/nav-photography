@@ -268,10 +268,13 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 .dome-stage{position:relative;flex:0 0 auto;width:100%;height:calc(var(--dome-radius) * 2 + 80px);margin:0;padding:0;overflow:visible;perspective:1600px;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;isolation:isolate;background:radial-gradient(ellipse 44% 46% at 50% 50%,rgba(224,113,74,.09) 0%,rgba(243,230,220,.025) 48%,transparent 78%)}
 .dome-stage.is-dragging{cursor:grabbing}
 .dome-sphere{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.dome-tile{position:absolute;left:0;top:0;width:calc(var(--dome-radius) * 0.82 * 6.283185 / 14);height:calc(var(--dome-radius) * 0.82 * 6.283185 / 14 * 1.333333);margin:0;transform-style:preserve-3d;transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;cursor:zoom-in;opacity:1}
-.dome-tile .ph{position:relative;display:block;width:100%;height:100%;overflow:hidden;margin:0;border:1px solid rgba(245,235,220,.15);border-radius:6px;background:var(--ink2);cursor:zoom-in;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.dome-tile .ph::after{content:"";position:absolute;inset:0;border-radius:5px;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.045) 0%,rgba(0,0,0,.12) 100%);opacity:1}
-.dome-tile img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5px;filter:none;opacity:1;transform:none;box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.dome-tile{position:absolute;left:0;top:0;width:calc(var(--dome-radius) * 0.82 * 6.283185 / 14);height:calc(var(--dome-radius) * 0.82 * 6.283185 / 14 * 1.333333);margin:0;transform-style:preserve-3d;transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;cursor:zoom-in;opacity:1}
+.dome-tile .ph{position:relative;display:block;width:100%;height:100%;overflow:hidden;margin:0;border:1px solid rgba(245,235,220,.18);border-radius:4px;background:var(--ink2);cursor:zoom-in;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:none}
+.dome-tile .ph::after{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;background:rgba(13,10,9,var(--dome-shade,0));opacity:1}
+.dome-tile img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px;filter:grayscale(1) contrast(1.12) brightness(1.02);opacity:1;transform:none;box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .5s ease}
+.dome-tile.is-developed img,.dome-tile:hover img{filter:grayscale(0) contrast(1.12) brightness(1.02)}
+@media(hover:none){.dome-tile:hover img{filter:grayscale(1) contrast(1.12) brightness(1.02)}}
+@media(prefers-reduced-motion:reduce){.dome-tile img{transition:none!important}.dome-tile.is-developed img,.dome-tile:hover img{filter:grayscale(1) contrast(1.12) brightness(1.02)!important}}
 @media(max-width:600px){.dome-section{--dome-radius:clamp(190px,26vw,300px);padding-top:18px;padding-bottom:20px}.dome-heading{width:calc(100% - 28px)}.dome-heading h2{font-size:clamp(2.15rem,9vw,3.35rem)}.dome-heading .sub{font-size:.8rem}.dome-hint{margin-top:8px;font-size:.54rem}.dome-stage{height:calc(var(--dome-radius) * 2 + 80px)}}
 @media(prefers-reduced-motion:reduce){.dome-hint{transition:none}.dome-sphere{will-change:auto}}
 
@@ -555,7 +558,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
   }
 
 
-  /* Dome Gallery — 50-tile outward-facing sphere with calibrated dimensions */
+  /* Dome Gallery — monochrome fine-art tile finish; sphere geometry and interaction retained */
   (function(){
     var stage=document.getElementById('dome-stage'),sphere=document.getElementById('dome-sphere'),hint=document.getElementById('dome-hint');
     if(!stage||!sphere)return;
@@ -564,31 +567,45 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
     var radius=0,tileWidth=0,active=false,raf=0,lastFrame=0;
     function buildSphere(){
       sphere.replaceChildren();tileRecords=[];
-      var cssRadius=getComputedStyle(stage.closest('.dome-section')).getPropertyValue('--dome-radius').trim();
-      radius=parseFloat(cssRadius)||Math.max(190,Math.min(window.innerWidth*.26,300));
+      radius=Math.max(190,Math.min(window.innerWidth*.26,300));
       tileWidth=.82*(2*Math.PI*radius/14);
-      var silhouetteSeen=false;
+      var smallScreen=window.innerWidth<700;
+      var keepCount=smallScreen?36:50;
+      var silhouetteUsed=false;
+      var allPositions=[];
       latitudes.forEach(function(latitude,row){
         var count=counts[row],offset=row%2?(180/count):0;
         for(var col=0;col<count;col++){
-          var photoIndex=(row*4+col*5)%sources.length;
-          var tile=document.createElement('figure');
-          tile.className='dome-tile';
-          tile.setAttribute('aria-label','Open wedding photograph');
-          tile.dataset.photo=String(photoIndex);
-          tile.style.width=tileWidth+'px';
-          tile.style.height=(tileWidth*4/3)+'px';
-          var photo=document.createElement('div');photo.className='ph';
-          var img=document.createElement('img');
-          img.src=sources[photoIndex];img.alt='Wedding photograph';
-          img.loading='lazy';img.decoding='async';img.draggable=false;
-          photo.appendChild(img);tile.appendChild(photo);
           var longitude=(col/count)*360+offset;
-          tile.style.transform='translate(-50%,-50%) rotateY('+longitude+'deg) rotateX('+(-latitude)+'deg) translateZ('+radius+'px)';
-          sphere.appendChild(tile);
-          tileRecords.push({element:tile,longitude:longitude,latitude:latitude,photoIndex:photoIndex});
-          if(photoIndex===2)silhouetteSeen=true;
+          allPositions.push({latitude:latitude,row:row,col:col,count:count,longitude:longitude});
         }
+      });
+      var selectedPositions=allPositions;
+      if(allPositions.length>keepCount){
+        selectedPositions=[];
+        for(var i=0;i<keepCount;i++)selectedPositions.push(allPositions[Math.round(i*(allPositions.length-1)/(keepCount-1))]);
+      }
+      selectedPositions.forEach(function(position){
+        var row=position.row,col=position.col;
+        var photoIndex=(row*4+col*5)%sources.length;
+        if(photoIndex===2){
+          if(silhouetteUsed)photoIndex=7;
+          else silhouetteUsed=true;
+        }
+        var tile=document.createElement('figure');
+        tile.className='dome-tile';
+        tile.setAttribute('aria-label','Open wedding photograph');
+        tile.dataset.photo=String(photoIndex);
+        tile.style.width=tileWidth+'px';
+        tile.style.height=(tileWidth*4/3)+'px';
+        var photo=document.createElement('div');photo.className='ph';
+        var img=document.createElement('img');
+        img.src=sources[photoIndex];img.alt='Wedding photograph';
+        img.loading='lazy';img.decoding='async';img.draggable=false;
+        photo.appendChild(img);tile.appendChild(photo);
+        tile.style.transform='translate(-50%,-50%) rotateY('+position.longitude+'deg) rotateX('+(-position.latitude)+'deg) translateZ('+radius+'px)';
+        sphere.appendChild(tile);
+        tileRecords.push({element:tile,longitude:position.longitude,latitude:position.latitude,photoIndex:photoIndex});
       });
       sphere.style.setProperty('--dome-radius',radius+'px');
     }
@@ -596,9 +613,25 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 
     var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var rotX=0,rotY=0,velX=0,velY=0,dragging=false,moved=false,pointerId=null,pointerTarget=null;
-    var lastX=0,lastY=0,lastTime=0,startX=0,startY=0;
+    var lastX=0,lastY=0,lastTime=0,startX=0,startY=0,tappedTile=null;
+    function facing(record){
+      var lon=record.longitude*Math.PI/180,lat=record.latitude*Math.PI/180;
+      var x=Math.sin(lon)*Math.cos(lat),y=Math.sin(lat),z=Math.cos(lon)*Math.cos(lat);
+      var ry=rotY*Math.PI/180,rx=rotX*Math.PI/180;
+      var x1=x*Math.cos(ry)+z*Math.sin(ry),z1=-x*Math.sin(ry)+z*Math.cos(ry);
+      return y*Math.sin(rx)+z1*Math.cos(rx);
+    }
     function render(){
-      tileRecords.forEach(function(record){record.element.style.opacity='1'});
+      var frontIndex=-1,frontScore=-Infinity;
+      tileRecords.forEach(function(record,index){
+        var score=facing(record);
+        var shade=.55*(1-Math.max(0,Math.min(1,score)));
+        record.element.style.setProperty('--dome-shade',shade.toFixed(3));
+        if(score>frontScore){frontScore=score;frontIndex=index}
+      });
+      tileRecords.forEach(function(record,index){
+        record.element.classList.toggle('is-developed',!reduceMotion&&(index===frontIndex||record.element===tappedTile));
+      });
       sphere.style.transform='rotateX('+rotX+'deg) rotateY('+rotY+'deg)';
     }
     function animate(time){
@@ -624,7 +657,6 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       startX=lastX=e.clientX;startY=lastY=e.clientY;lastTime=performance.now();
       velX=0;velY=0;
       pointerTarget=e.target.closest&&e.target.closest('.ph')?e.target.closest('.ph'):stage;
-      stage.classList.add('is-dragging');
       try{pointerTarget.setPointerCapture(pointerId)}catch(error){}
     }
     function pointerMove(e){
@@ -652,8 +684,17 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       dragging=false;pointerId=null;pointerTarget=null;stage.classList.remove('is-dragging');startLoop();
     });
     stage.addEventListener('click',function(e){
-      if(stage.dataset.suppressClick==='1'){e.preventDefault();e.stopPropagation()}
+      if(stage.dataset.suppressClick==='1'){e.preventDefault();e.stopPropagation();return}
+      var tile=e.target.closest&&e.target.closest('.dome-tile');
+      if(tile&&!reduceMotion){tappedTile=tappedTile===tile?null:tile;render()}
     },true);
+    window.addEventListener('resize',function(){
+      var wasActive=active;
+      buildSphere();
+      tappedTile=null;
+      render();
+      if(wasActive)startLoop();
+    },{passive:true});
     render();
   })();
 
