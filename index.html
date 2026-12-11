@@ -343,6 +343,17 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
   .dome-tile{will-change:auto}
 }
 
+
+/* Contact photo pixel-resolve — scoped to this image only */
+.contact-pixel-frame{position:relative;isolation:isolate}
+.contact-pixel-frame.pixel-canvas-active #contact-pixel-image{opacity:0}
+.contact-pixel-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none}
+.contact-pixel-canvas.is-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .contact-pixel-frame #contact-pixel-image{opacity:1!important}
+  .contact-pixel-canvas{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -466,7 +477,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 
 <section id="contact" style="padding-top:0">
   <div class="in contact">
-    <div class="ph"><img src="img/bride-pose.jpg" srcset="img/bride-pose-sm.jpg 700w, img/bride-pose.jpg 1400w" sizes="(min-width:860px) 420px, 90vw" width="1400" height="1867" loading="lazy" alt="A bride in an orange lehenga looking away, groom standing blurred behind her"></div>
+    <div class="ph contact-pixel-frame"><img id="contact-pixel-image" src="img/bride-pose.jpg" srcset="img/bride-pose-sm.jpg 700w, img/bride-pose.jpg 1400w" sizes="(min-width:860px) 420px, 90vw" width="1400" height="1867" loading="lazy" alt="A bride in an orange lehenga looking away, groom standing blurred behind her"><canvas class="contact-pixel-canvas" aria-hidden="true"></canvas></div>
     <div>
       <p class="eyebrow">Contact</p>
       <h2>Tell Nav your date</h2>
@@ -734,6 +745,67 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       }
     },true);
     render();
+  })();
+
+
+  /* Contact photo pixel-resolve: one image, one play per page load */
+  (function(){
+    var frame=document.querySelector('.contact-pixel-frame');
+    var img=document.getElementById('contact-pixel-image');
+    if(!frame||!img||!window.HTMLCanvasElement||!window.requestAnimationFrame)return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var canvas=frame.querySelector('.contact-pixel-canvas'),ctx;
+    if(!canvas||!canvas.getContext)return;
+    try{ctx=canvas.getContext('2d')}catch(e){return}
+    if(!ctx)return;
+    var visible=false,started=false,done=false,observer=null,timers=[],resizeTimer=0;
+    var steps=[48,32,20,12,6,3];
+    function fallback(){
+      done=true;frame.classList.remove('pixel-canvas-active');canvas.classList.remove('is-visible');
+      canvas.width=canvas.height=0;
+      timers.forEach(function(t){clearTimeout(t)});
+      if(observer)observer.disconnect();
+    }
+    function paint(block){
+      var rect=img.getBoundingClientRect(),w=rect.width,h=rect.height;
+      if(!w||!h||!img.naturalWidth||!img.naturalHeight)throw new Error('Image unavailable');
+      var dpr=Math.max(1,window.devicePixelRatio||1),pw=Math.max(1,Math.round(w*dpr)),ph=Math.max(1,Math.round(h*dpr));
+      canvas.width=pw;canvas.height=ph;canvas.style.width=w+'px';canvas.style.height=h+'px';
+      var small=document.createElement('canvas'),sw=Math.max(1,Math.ceil(w/block)),sh=Math.max(1,Math.ceil(h/block));
+      small.width=sw;small.height=sh;
+      var sc=small.getContext('2d');if(!sc)throw new Error('Offscreen context unavailable');
+      var scale=Math.max(sw/img.naturalWidth,sh/img.naturalHeight),cw=sw/scale,ch=sh/scale;
+      sc.imageSmoothingEnabled=true;
+      sc.drawImage(img,(img.naturalWidth-cw)*.5,(img.naturalHeight-ch)*.25,cw,ch,0,0,sw,sh);
+      ctx.clearRect(0,0,pw,ph);ctx.imageSmoothingEnabled=false;ctx.drawImage(small,0,0,sw,sh,0,0,pw,ph);
+    }
+    function play(){
+      if(done||started||!visible||!img.complete||!img.naturalWidth)return;
+      started=true;
+      try{
+        paint(steps[0]);frame.classList.add('pixel-canvas-active');canvas.classList.add('is-visible');
+        steps.slice(1).forEach(function(block,i){
+          timers.push(setTimeout(function(){if(done)return;try{paint(block)}catch(e){fallback()}},(i+1)*110));
+        });
+        timers.push(setTimeout(function(){
+          if(done)return;done=true;frame.classList.remove('pixel-canvas-active');canvas.classList.remove('is-visible');
+          ctx.clearRect(0,0,canvas.width,canvas.height);if(observer)observer.disconnect();
+        },steps.length*110+110));
+      }catch(e){fallback()}
+    }
+    if('IntersectionObserver' in window){
+      observer=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){visible=entry.isIntersecting&&entry.intersectionRatio>=.35;play()});
+      },{threshold:[0,.35,.5]});
+      observer.observe(frame);
+    }else{visible=true;play()}
+    img.addEventListener('load',play,{once:true});
+    img.addEventListener('error',fallback,{once:true});
+    if(img.complete){if(img.naturalWidth)play();else fallback()}
+    window.addEventListener('resize',function(){
+      if(done||!started)return;clearTimeout(resizeTimer);
+      resizeTimer=setTimeout(function(){if(!done)try{paint(3)}catch(e){fallback()}},100);
+    },{passive:true});
   })();
 
   /* lightbox */
