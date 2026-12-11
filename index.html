@@ -570,8 +570,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       'img/groom-lean-sm.jpg','img/bride-lean-sm.jpg','img/bride-pose-sm.jpg'
     ];
     var mobile=window.matchMedia('(max-width:600px)').matches;
+    var compactRows=mobile||window.matchMedia('(max-height:760px)').matches;
     var columnCount=mobile?15:21;
-    var rowLats=mobile?[-19,0,19]:[-38,-19,0,19,38];
+    var rowLats=compactRows?[-19,0,19]:[-38,-19,0,19,38];
     var horizontalStep=360/columnCount;
 
     rowLats.forEach(function(latitude,rowIndex){
