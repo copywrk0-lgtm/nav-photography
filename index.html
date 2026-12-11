@@ -257,141 +257,23 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph img{transition:none}}
 
-/* Dome Gallery — immersive inner-sphere view; scoped to this section */
-.dome-section{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  width:100%;
-  height:90vh;
-  min-height:560px;
-  padding:26px 0 0;
-  overflow:hidden;
-  background:var(--ink);
-}
-.dome-heading{
-  position:relative;
-  z-index:3;
-  flex:0 0 auto;
-  width:min(100% - 32px,760px);
-  margin:0 auto;
-  text-align:center;
-}
-.dome-heading h2{
-  font:500 clamp(2.2rem,5vw,4.4rem)/1.02 var(--serif);
-  letter-spacing:-.045em;
-  margin:0 0 8px;
-  color:var(--cream);
-}
-.dome-heading .sub{
-  max-width:48ch;
-  margin:0 auto;
-  color:var(--mute);
-  font-size:.88rem;
-}
-.dome-hint{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:9px;
-  margin:10px 0 0;
-  color:rgba(243,230,220,.58);
-  font:500 .6rem/1 var(--sans);
-  letter-spacing:.2em;
-  pointer-events:none;
-  opacity:1;
-  transform:translateY(0);
-  transition:opacity .35s ease,transform .35s ease;
-}
+/* Dome Gallery — compact inner-sphere view; scoped to this section */
+.dome-section{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;height:85vh;min-height:560px;padding:26px 0 0;overflow:hidden;background:var(--ink)}
+.dome-heading{position:relative;z-index:3;flex:0 0 auto;width:min(100% - 32px,760px);margin:0 auto;text-align:center}
+.dome-heading h2{font:500 clamp(2.2rem,5vw,4.4rem)/1.02 var(--serif);letter-spacing:-.045em;margin:0 0 8px;color:var(--cream)}
+.dome-heading .sub{max-width:48ch;margin:0 auto;color:var(--mute);font-size:.88rem}
+.dome-hint{display:flex;justify-content:center;align-items:center;gap:9px;margin:10px 0 0;color:rgba(243,230,220,.58);font:500 .6rem/1 var(--sans);letter-spacing:.2em;pointer-events:none;opacity:1;transform:translateY(0);transition:opacity .35s ease,transform .35s ease}
 .dome-hint span{font-size:1rem;color:var(--terra)}
 .dome-hint.is-hidden{opacity:0;transform:translateY(-5px)}
-.dome-stage{
-  position:relative;
-  flex:1 1 auto;
-  min-height:0;
-  width:100%;
-  margin:0;
-  overflow:hidden;
-  perspective:1100px;
-  perspective-origin:50% 50%;
-  touch-action:pan-y;
-  cursor:grab;
-  isolation:isolate;
-}
+.dome-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;margin:0;overflow:hidden;perspective:900px;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;isolation:isolate;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 50%, #000 55%, transparent 100%);mask-image:radial-gradient(ellipse 60% 70% at 50% 50%, #000 55%, transparent 100%)}
 .dome-stage.is-dragging{cursor:grabbing}
-.dome-sphere{
-  --dome-radius:110vw;
-  --dome-depth:-110vw;
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:0;
-  height:0;
-  transform-style:preserve-3d;
-  will-change:transform;
-}
-.dome-tile{
-  position:absolute;
-  left:0;
-  top:0;
-  width:clamp(100px,34vw,420px);
-  aspect-ratio:3/4;
-  margin:0;
-  transform-style:preserve-3d;
-  transform-origin:center;
-  backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;
-  cursor:zoom-in;
-}
-.dome-tile .ph{
-  display:block;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  margin:0;
-  border:1px solid rgba(243,230,220,.58);
-  border-radius:4px;
-  background:var(--ink2);
-  cursor:zoom-in;
-}
-.dome-tile img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:3px;
-  filter:none;
-  opacity:1;
-  transform:none;
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-drag:none;
-}
-.dome-vignette{
-  position:absolute;
-  inset:0;
-  z-index:2;
-  pointer-events:none;
-  background:radial-gradient(ellipse at center,
-    rgba(13,10,9,0) 42%,
-    rgba(13,10,9,.12) 69%,
-    rgba(13,10,9,.48) 100%);
-}
-@media(max-width:600px){
-  .dome-section{height:90vh;min-height:560px;padding-top:22px}
-  .dome-heading{width:calc(100% - 28px)}
-  .dome-heading h2{font-size:clamp(2.15rem,9vw,3.35rem)}
-  .dome-heading .sub{font-size:.8rem}
-  .dome-hint{margin-top:8px;font-size:.54rem}
-  .dome-stage{perspective:900px}
-  .dome-sphere{--dome-radius:110vw;--dome-depth:-110vw}
-  .dome-tile{width:clamp(100px,34vw,136px)}
-}
-@media(prefers-reduced-motion:reduce){
-  .dome-hint{transition:none}
-  .dome-sphere{will-change:auto}
-}
+.dome-sphere{--dome-radius:clamp(380px,48vw,640px);position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.dome-tile{position:absolute;left:0;top:0;width:clamp(110px,11vw,190px);aspect-ratio:3/4;margin:0;transform-style:preserve-3d;transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:zoom-in}
+.dome-tile .ph{display:block;width:100%;height:100%;overflow:hidden;margin:0;border:1px solid rgba(243,230,220,.42);border-radius:3px;background:var(--ink2);cursor:zoom-in}
+.dome-tile img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px;filter:none;opacity:1;transform:none;box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.dome-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,rgba(13,10,9,0) 48%,rgba(13,10,9,.08) 72%,rgba(13,10,9,.3) 100%)}
+@media(max-width:600px){.dome-section{height:85vh;min-height:560px;padding-top:22px}.dome-heading{width:calc(100% - 28px)}.dome-heading h2{font-size:clamp(2.15rem,9vw,3.35rem)}.dome-heading .sub{font-size:.8rem}.dome-hint{margin-top:8px;font-size:.54rem}.dome-stage{perspective:900px}.dome-sphere{--dome-radius:clamp(380px,48vw,640px)}.dome-tile{width:clamp(110px,27.5vw,130px)}}
+@media(prefers-reduced-motion:reduce){.dome-hint{transition:none}.dome-sphere{will-change:auto}}
 
 /* Contact image mosaic reveal — scoped to this image only */
 .contact-pixel-frame{position:relative;isolation:isolate}
@@ -681,54 +563,31 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
     var hint=document.getElementById('dome-hint');
     if(!stage||!sphere)return;
 
+    /* Nine distinct images; omit the second near-identical dark silhouette. */
     var sources=[
       'img/forehead-sm.jpg','img/rings-sm.jpg','img/bw-rings-sm.jpg',
       'img/standing-sm.jpg','img/bride-eye-sm.jpg','img/walk-kiss-sm.jpg',
-      'img/groom-lean-sm.jpg','img/bride-lean-sm.jpg','img/bride-pose-sm.jpg',
-      'img/bw-moon-sm.jpg'
+      'img/groom-lean-sm.jpg','img/bride-lean-sm.jpg','img/bride-pose-sm.jpg'
     ];
-    var rows=[
-      {lat:-40,count:5},
-      {lat:-20,count:7},
-      {lat:0,count:9},
-      {lat:20,count:7},
-      {lat:40,count:5}
-    ];
-    var previousRow=[],tileCount=0;
-    var tileWidth=0;
-    function angleDistance(a,b){
-      var d=Math.abs(a-b)%360;
-      return Math.min(d,360-d);
-    }
-    rows.forEach(function(row,rowIndex){
-      var currentRow=[];
-      for(var col=0;col<row.count;col++){
-        var span=(row.count-1)*20;
-        var lon=-span/2+((span/(row.count-1))*col)+(rowIndex%2)*10;
-        var nearestAbove=null,nearestDistance=Infinity;
-        previousRow.forEach(function(previous){
-          var distance=angleDistance(lon,previous.lon);
-          if(distance<nearestDistance){nearestDistance=distance;nearestAbove=previous}
-        });
+    var mobile=window.matchMedia('(max-width:600px)').matches;
+    var columnCount=mobile?15:21;
+    var rowLats=mobile?[-19,0,19]:[-38,-19,0,19,38];
+    var horizontalStep=360/columnCount;
 
-        var candidate=(rowIndex*2+col*3)%sources.length;
-        var attempts=0;
-        while(attempts<sources.length&&(
-          currentRow.some(function(placed){return placed.photoIndex===candidate})||
-          (nearestAbove&&candidate===nearestAbove.photoIndex)
-        )){
-          candidate=(candidate+1)%sources.length;
-          attempts++;
-        }
-
+    rowLats.forEach(function(latitude,rowIndex){
+      for(var col=0;col<columnCount;col++){
+        /* Step 5 across columns and 2 across rows prevents adjacent repeats,
+           including diagonals; the sequence repeats only after 9 columns. */
+        var photoIndex=(col*5+rowIndex*2)%sources.length;
+        var longitude=(col-Math.floor(columnCount/2))*horizontalStep;
         var tile=document.createElement('figure');
         tile.className='dome-tile';
         tile.setAttribute('aria-label','Open wedding photograph');
-        tile.dataset.photo=String(candidate);
+        tile.dataset.photo=String(photoIndex);
         var photo=document.createElement('div');
         photo.className='ph';
         var img=document.createElement('img');
-        img.src=sources[candidate];
+        img.src=sources[photoIndex];
         img.alt='Wedding photograph';
         img.loading='lazy';
         img.decoding='async';
@@ -736,30 +595,25 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
         photo.appendChild(img);
         tile.appendChild(photo);
 
-        var latRad=row.lat*Math.PI/180;
-        var lonRad=lon*Math.PI/180;
-        var angle=Math.acos(Math.max(-1,Math.min(1,Math.cos(latRad)*Math.cos(lonRad))))*180/Math.PI;
-        var fade=Math.min(1,angle/105);
-        tile.style.opacity=String(Math.max(.35,1-(.65*fade)));
-        tile.style.transform='rotateY('+lon+'deg) rotateX('+(-row.lat)+'deg) translateZ(var(--dome-depth))';
+        var latRad=latitude*Math.PI/180;
+        var lonRad=longitude*Math.PI/180;
+        var dot=Math.max(-1,Math.min(1,Math.cos(latRad)*Math.cos(lonRad)));
+        var viewAngle=Math.acos(dot)*180/Math.PI;
+        var fade=Math.min(1,viewAngle/65);
+        tile.style.opacity=String(Math.max(.25,1-(.75*fade)));
+        tile.style.transform='rotateY('+longitude+'deg) rotateX('+(-latitude)+'deg) translateZ(calc(0px - var(--dome-radius)))';
         sphere.appendChild(tile);
-
-        currentRow.push({lon:lon,photoIndex:candidate});
-        tileCount++;
       }
-      previousRow=currentRow;
     });
 
     var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var rotX=0,rotY=0,velX=0,velY=0;
-    var dragging=false,moved=false,pointerId=null;
+    var dragging=false,moved=false,pointerId=null,pointerTarget=null;
     var lastX=0,lastY=0,lastTime=0,startX=0,startY=0;
     var active=false,raf=0,lastFrame=0;
     var dragThreshold=5;
 
-    function render(){
-      sphere.style.transform='rotateX('+rotX+'deg) rotateY('+rotY+'deg)';
-    }
+    function render(){sphere.style.transform='rotateX('+rotX+'deg) rotateY('+rotY+'deg)'}
     function animate(time){
       raf=0;
       if(!active)return;
@@ -767,81 +621,61 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       lastFrame=time;
       if(!dragging){
         rotY+=velY*dt;
-        rotX=Math.max(-25,Math.min(25,rotX+velX*dt));
+        rotX=Math.max(-12,Math.min(12,rotX+velX*dt));
         velX*=Math.pow(.91,dt/16);
         velY*=Math.pow(.93,dt/16);
-        if(!reduceMotion&&Math.abs(velX)<.0015&&Math.abs(velY)<.0015)rotY+=.00065*dt;
+        if(!reduceMotion&&Math.abs(velX)<.0015&&Math.abs(velY)<.0015)rotY+=.0025*dt;
       }
       render();
-      raf=requestAnimationFrame(animate);
+      if(!reduceMotion||Math.abs(velX)>.001||Math.abs(velY)>.001)raf=requestAnimationFrame(animate);
     }
     function startLoop(){
-      if(active&&!reduceMotion&&!raf)raf=requestAnimationFrame(animate);
+      if(active&&!raf&&(!reduceMotion||Math.abs(velX)>.001||Math.abs(velY)>.001))raf=requestAnimationFrame(animate);
     }
-    function stopLoop(){
-      if(raf){cancelAnimationFrame(raf);raf=0}
-      lastFrame=0;
-    }
+    function stopLoop(){if(raf){cancelAnimationFrame(raf);raf=0}lastFrame=0}
 
     if('IntersectionObserver' in window){
       var observer=new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          active=entry.isIntersecting;
-          if(active)startLoop();else stopLoop();
-        });
+        entries.forEach(function(entry){active=entry.isIntersecting;if(active)startLoop();else stopLoop()});
       },{threshold:.02});
       observer.observe(stage);
-    }
+    }else{active=true;startLoop()}
 
     function pointerDown(e){
       if(e.pointerType==='mouse'&&e.button!==0)return;
       dragging=true;moved=false;pointerId=e.pointerId;
-      startX=lastX=e.clientX;startY=lastY=e.clientY;
-      lastTime=performance.now();velX=0;velY=0;
+      startX=lastX=e.clientX;startY=lastY=e.clientY;lastTime=performance.now();
+      velX=0;velY=0;
+      pointerTarget=e.target.closest&&e.target.closest('.ph')?e.target.closest('.ph'):stage;
       stage.classList.add('is-dragging');
-      try{stage.setPointerCapture(pointerId)}catch(error){}
+      try{pointerTarget.setPointerCapture(pointerId)}catch(error){}
     }
     function pointerMove(e){
       if(!dragging||e.pointerId!==pointerId)return;
       var dx=e.clientX-lastX,dy=e.clientY-lastY;
-      if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>dragThreshold){
-        moved=true;
-        if(hint)hint.classList.add('is-hidden');
-      }
+      if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>dragThreshold){moved=true;if(hint)hint.classList.add('is-hidden')}
       var now=performance.now(),elapsed=Math.max(1,now-lastTime);
-      rotY+=dx*.28;
-      rotX=Math.max(-25,Math.min(25,rotX-dy*.22));
-      velY=(dx*.28)/elapsed;
-      velX=(-dy*.22)/elapsed;
-      lastX=e.clientX;lastY=e.clientY;lastTime=now;
-      render();
+      rotY+=dx*.28;rotX=Math.max(-12,Math.min(12,rotX-dy*.22));
+      velY=(dx*.28)/elapsed;velX=(-dy*.22)/elapsed;
+      lastX=e.clientX;lastY=e.clientY;lastTime=now;render();
       if(moved)e.preventDefault();
     }
     function pointerUp(e){
       if(!dragging||e.pointerId!==pointerId)return;
-      dragging=false;pointerId=null;
-      stage.classList.remove('is-dragging');
-      if(moved){
-        stage.dataset.suppressClick='1';
-        window.setTimeout(function(){delete stage.dataset.suppressClick},180);
-      }
+      dragging=false;pointerId=null;pointerTarget=null;stage.classList.remove('is-dragging');
+      if(moved){stage.dataset.suppressClick='1';window.setTimeout(function(){delete stage.dataset.suppressClick},220)}
+      startLoop();
     }
     stage.addEventListener('pointerdown',pointerDown);
     stage.addEventListener('pointermove',pointerMove,{passive:false});
     stage.addEventListener('pointerup',pointerUp);
     stage.addEventListener('pointercancel',pointerUp);
-    stage.addEventListener('lostpointercapture',function(){
-      dragging=false;pointerId=null;stage.classList.remove('is-dragging');
-    });
-    stage.addEventListener('click',function(e){
-      if(stage.dataset.suppressClick==='1'){
-        e.preventDefault();e.stopPropagation();
-      }
-    },true);
+    stage.addEventListener('lostpointercapture',function(){dragging=false;pointerId=null;pointerTarget=null;stage.classList.remove('is-dragging');startLoop()});
+    stage.addEventListener('click',function(e){if(stage.dataset.suppressClick==='1'){e.preventDefault();e.stopPropagation()}},true);
     render();
   })();
 
-  /* Contact photo mosaic reveal — one image, once per page load */
+/* Contact photo mosaic reveal — one image, once per page load */
   (function(){
     var frame=document.querySelector('.contact-pixel-frame');
     var img=document.getElementById('contact-pixel-image');
