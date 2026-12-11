@@ -563,7 +563,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
     var stage=document.getElementById('dome-stage'),sphere=document.getElementById('dome-sphere'),hint=document.getElementById('dome-hint');
     if(!stage||!sphere)return;
     var sources=['img/forehead-sm.jpg','img/rings-sm.jpg','img/bw-rings-sm.jpg','img/standing-sm.jpg','img/bride-eye-sm.jpg','img/walk-kiss-sm.jpg','img/groom-lean-sm.jpg','img/bride-lean-sm.jpg','img/bride-pose-sm.jpg'];
-    var latitudes=[-48,-24,0,24,48],counts=[6,12,14,12,6],tileRecords=[];
+    var latitudes=[-60,-40,-20,0,20,40,60],counts=[6,8,10,12,10,8,6],tileRecords=[];
     var radius=0,tileWidth=0,active=false,raf=0,lastFrame=0;
     function buildSphere(){
       sphere.replaceChildren();tileRecords=[];
