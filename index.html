@@ -589,8 +589,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       var narrow=window.innerWidth<700;
       columnCount=narrow?16:33;angleStep=360/columnCount;
       radius=narrow?340:Math.max(420,Math.min(window.innerWidth*.44,720));
-      tileWidth=narrow?(2*Math.PI*radius/columnCount*.68):(radius*.19*.88);
-      var rows=narrow?[-20,-7,7,20]:desktopRows;
+      tileWidth=narrow?(2*Math.PI*radius/columnCount*.66):(radius*.19*.88);
+      var rows=narrow?[-22,-7,7,22]:desktopRows;
       var tileCrops=narrow?crops.filter(function(crop){return crop.photo!==2}):crops;
       rows.forEach(function(latitude,row){
         var offset=row%2?angleStep/2:0;
