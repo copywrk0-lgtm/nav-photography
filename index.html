@@ -257,26 +257,25 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph img{transition:none}}
 
-/* Dome Gallery — calibrated outward-facing sphere; scoped to this section */
-.dome-section{--dome-radius:clamp(190px,26vw,300px);position:relative;display:flex;flex-direction:column;gap:4px;width:100%;padding:22px 0 24px;overflow:visible;background:var(--ink)}
+/* Dome Gallery — inside-view immersive photo dome */
+.dome-section{--dome-radius:clamp(420px,44vw,720px);position:relative;display:flex;flex-direction:column;gap:4px;width:100%;height:78vh;min-height:620px;padding:22px 0 0;overflow:hidden;background:var(--ink)}
 .dome-heading{position:relative;z-index:3;flex:0 0 auto;width:min(100% - 32px,760px);margin:0 auto;text-align:center}
 .dome-heading h2{font:500 clamp(2.2rem,5vw,4.4rem)/1.02 var(--serif);letter-spacing:-.045em;margin:0 0 8px;color:var(--cream)}
 .dome-heading .sub{max-width:48ch;margin:0 auto;color:var(--mute);font-size:.88rem}
 .dome-hint{display:flex;justify-content:center;align-items:center;gap:9px;margin:10px 0 0;color:rgba(243,230,220,.58);font:500 .6rem/1 var(--sans);letter-spacing:.2em;pointer-events:none;opacity:1;transform:translateY(0);transition:opacity .35s ease,transform .35s ease}
 .dome-hint span{font-size:1rem;color:var(--terra)}
 .dome-hint.is-hidden{opacity:0;transform:translateY(-5px)}
-.dome-stage{position:relative;flex:0 0 auto;width:100%;height:calc(var(--dome-radius) * 2 + 80px);margin:0;padding:0;overflow:visible;perspective:1600px;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;isolation:isolate;background:radial-gradient(ellipse 44% 46% at 50% 50%,rgba(224,113,74,.09) 0%,rgba(243,230,220,.025) 48%,transparent 78%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.dome-stage{position:relative;flex:1 1 auto;width:100%;min-height:0;margin:0;padding:0;overflow:hidden;perspective:1000px;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;isolation:isolate;background:radial-gradient(ellipse 60% 72% at 50% 50%,rgba(224,113,74,.055) 0%,rgba(243,230,220,.012) 55%,transparent 82%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .dome-stage.is-dragging{cursor:grabbing}
 .dome-sphere{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.dome-tile{position:absolute;left:0;top:0;width:calc(var(--dome-radius) * 0.82 * 6.283185 / 14);height:calc(var(--dome-radius) * 0.82 * 6.283185 / 14 * 1.333333);margin:0;transform-style:preserve-3d;transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;cursor:zoom-in;opacity:1}
-.dome-tile .ph{position:relative;display:block;width:100%;height:100%;overflow:hidden;margin:0;border:1px solid rgba(245,235,220,.18);border-radius:4px;background:var(--ink2);cursor:zoom-in;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:none}
-.dome-tile .ph::after{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;background:rgba(13,10,9,var(--dome-shade,0));opacity:1}
-.dome-tile img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px;filter:grayscale(1) contrast(1.12) brightness(1.02);opacity:1;transform:none;box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .5s ease}
-.dome-tile.is-developed img,.dome-tile:hover img{filter:grayscale(0) contrast(1.12) brightness(1.02)}
-@media(hover:none){.dome-tile:hover img{filter:grayscale(1) contrast(1.12) brightness(1.02)}}
-@media(prefers-reduced-motion:reduce){.dome-tile img{transition:none!important}.dome-tile.is-developed img,.dome-tile:hover img{filter:grayscale(1) contrast(1.12) brightness(1.02)!important}}
-@media(max-width:600px){.dome-section{--dome-radius:clamp(190px,26vw,300px);padding-top:18px;padding-bottom:20px}.dome-heading{width:calc(100% - 28px)}.dome-heading h2{font-size:clamp(2.15rem,9vw,3.35rem)}.dome-heading .sub{font-size:.8rem}.dome-hint{margin-top:8px;font-size:.54rem}.dome-stage{height:calc(var(--dome-radius) * 2 + 80px)}}
-@media(prefers-reduced-motion:reduce){.dome-hint{transition:none}.dome-sphere{will-change:auto}}
+.dome-tile{position:absolute;left:0;top:0;width:calc(var(--dome-radius) * .19 * .88);height:calc(var(--dome-radius) * .19 * .88 * 1.2);margin:0;overflow:hidden;transform-style:preserve-3d;transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;cursor:zoom-in;visibility:hidden;will-change:transform}
+.dome-tile .ph{position:relative;display:block;width:100%;height:100%;overflow:hidden;margin:0;border:0;border-radius:12px;background:#17110f;cursor:zoom-in;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dome-tile .ph::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:rgba(13,10,9,var(--dome-edge-shade,0));opacity:1}
+.dome-tile img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:var(--tile-filter,grayscale(1) contrast(1.1));opacity:1;transform:scale(var(--crop-scale,1));transform-origin:var(--crop-origin,50% 50%);box-shadow:none;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .4s ease}
+.dome-tile.is-developed img,.dome-tile:hover img{filter:none}
+@media(prefers-reduced-motion:reduce){.dome-tile img{transition:none!important}.dome-hint{transition:none}.dome-sphere{will-change:auto}}
+@media(max-width:600px){.dome-section{--dome-radius:340px;height:78vh;min-height:560px;padding-top:18px}.dome-heading{width:calc(100% - 28px)}.dome-heading h2{font-size:clamp(2.15rem,9vw,3.35rem)}.dome-heading .sub{font-size:.8rem}.dome-hint{margin-top:8px;font-size:.54rem}}
+@media(max-width:420px){.dome-section{--dome-radius:340px}}
 
 /* Contact image mosaic reveal — scoped to this image only */
 .contact-pixel-frame{position:relative;isolation:isolate}
@@ -558,76 +557,80 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
   }
 
 
-  /* Dome Gallery — monochrome fine-art tile finish; sphere geometry and interaction retained */
+  /* Dome Gallery — inside-view dome with editable photo crops */
   (function(){
     var stage=document.getElementById('dome-stage'),sphere=document.getElementById('dome-sphere'),hint=document.getElementById('dome-hint');
     if(!stage||!sphere)return;
-    var sources=['img/forehead-sm.jpg','img/rings-sm.jpg','img/bw-rings-sm.jpg','img/standing-sm.jpg','img/bride-eye-sm.jpg','img/walk-kiss-sm.jpg','img/groom-lean-sm.jpg','img/bride-lean-sm.jpg','img/bride-pose-sm.jpg'];
-    var latitudes=[-60,-40,-20,0,20,40,60],counts=[6,8,10,12,10,8,6],tileRecords=[];
-    var radius=0,tileWidth=0,active=false,raf=0,lastFrame=0;
+    var photos=['img/forehead.jpg','img/rings.jpg','img/bw-rings.jpg','img/standing.jpg','img/bride-eye.jpg','img/walk-kiss.jpg','img/groom-lean.jpg','img/bride-lean.jpg','img/bride-pose.jpg'];
+    /* Edit these crop entries: each photo has one full frame and two detail crops. */
+    var crops=[];
+    photos.forEach(function(src,index){
+      crops.push({src:src,scale:1,origin:'50% 50%',photo:index});
+      var details=[
+        [{scale:1.8,origin:'28% 38%'},{scale:1.8,origin:'72% 68%'}],
+        [{scale:1.8,origin:'34% 72%'},{scale:1.8,origin:'72% 32%'}],
+        [{scale:1.8,origin:'30% 36%'},{scale:1.8,origin:'72% 70%'}],
+        [{scale:1.8,origin:'35% 35%'},{scale:1.8,origin:'70% 70%'}],
+        [{scale:1.8,origin:'35% 30%'},{scale:1.8,origin:'68% 68%'}],
+        [{scale:1.8,origin:'30% 42%'},{scale:1.8,origin:'72% 64%'}],
+        [{scale:1.8,origin:'30% 35%'},{scale:1.8,origin:'70% 68%'}],
+        [{scale:1.8,origin:'30% 35%'},{scale:1.8,origin:'70% 68%'}],
+        [{scale:1.8,origin:'30% 35%'},{scale:1.8,origin:'70% 68%'}]
+      ][index];
+      details.forEach(function(detail){crops.push({src:src,scale:detail.scale,origin:detail.origin,photo:index})});
+    });
+    var desktopRows=[-37.5,-25,-12.5,0,12.5,25,37.5],mobileRows=[-12.5,0,12.5];
+    var radius=0,tileWidth=0,tileRecords=[],active=false,raf=0,lastFrame=0;
+    var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rotX=0,rotY=0,velX=0,velY=0,dragging=false,moved=false,pointerId=null,pointerTarget=null;
+    var lastX=0,lastY=0,lastTime=0,startX=0,startY=0,tappedTile=null;
+    var columnCount=33,angleStep=360/33;
     function buildSphere(){
       sphere.replaceChildren();tileRecords=[];
-      var cssRadius=getComputedStyle(stage.closest('.dome-section')).getPropertyValue('--dome-radius').trim();
-      radius=parseFloat(cssRadius)||Math.max(190,Math.min(window.innerWidth*.26,300));
-      tileWidth=.82*(2*Math.PI*radius/14);
-      var smallScreen=window.innerWidth<700;
-      var keepCount=smallScreen?36:50;
-      var silhouetteUsed=false;
-      var allPositions=[];
-      latitudes.forEach(function(latitude,row){
-        var count=counts[row],offset=row%2?(180/count):0;
-        for(var col=0;col<count;col++){
-          var longitude=(col/count)*360+offset;
-          allPositions.push({latitude:latitude,row:row,col:col,count:count,longitude:longitude});
+      var narrow=window.innerWidth<=420;
+      radius=narrow?340:Math.max(420,Math.min(window.innerWidth*.44,720));
+      tileWidth=radius*.19*.88;
+      var rows=narrow?mobileRows:desktopRows;
+      rows.forEach(function(latitude,row){
+        var offset=row%2?angleStep/2:0;
+        for(var col=0;col<columnCount;col++){
+          var longitude=col*angleStep+offset;
+          /* Coprime row/column strides distribute all 27 crop variants. */
+          var cropIndex=(row*11+col*7)%crops.length;
+          var crop=crops[cropIndex];
+          var tile=document.createElement('figure');tile.className='dome-tile';
+          tile.setAttribute('aria-label','Open wedding photograph');
+          tile.dataset.photo=String(crop.photo);
+          tile.style.width=tileWidth+'px';tile.style.height=(tileWidth*1.2)+'px';
+          var photo=document.createElement('div');photo.className='ph';
+          var img=document.createElement('img');img.src=crop.src;img.alt='Wedding photograph';
+          img.loading='lazy';img.decoding='async';img.draggable=false;
+          img.style.setProperty('--crop-scale',crop.scale);
+          img.style.setProperty('--crop-origin',crop.origin);
+          photo.appendChild(img);tile.appendChild(photo);
+          tile.style.transform='translate(-50%,-50%) rotateY('+longitude+'deg) rotateX('+(-latitude)+'deg) translateZ('+(-radius)+'px)';
+          sphere.appendChild(tile);
+          tileRecords.push({element:tile,longitude:longitude,latitude:latitude,photoIndex:crop.photo,cropIndex:cropIndex});
         }
-      });
-      var selectedPositions=allPositions;
-      if(allPositions.length>keepCount){
-        selectedPositions=[];
-        for(var i=0;i<keepCount;i++)selectedPositions.push(allPositions[Math.round(i*(allPositions.length-1)/(keepCount-1))]);
-      }
-      selectedPositions.forEach(function(position){
-        var row=position.row,col=position.col;
-        var photoIndex=(row*4+col*5)%sources.length;
-        if(photoIndex===2){
-          if(silhouetteUsed)photoIndex=7;
-          else silhouetteUsed=true;
-        }
-        var tile=document.createElement('figure');
-        tile.className='dome-tile';
-        tile.setAttribute('aria-label','Open wedding photograph');
-        tile.dataset.photo=String(photoIndex);
-        tile.style.width=tileWidth+'px';
-        tile.style.height=(tileWidth*4/3)+'px';
-        var photo=document.createElement('div');photo.className='ph';
-        var img=document.createElement('img');
-        img.src=sources[photoIndex];img.alt='Wedding photograph';
-        img.loading='lazy';img.decoding='async';img.draggable=false;
-        photo.appendChild(img);tile.appendChild(photo);
-        tile.style.transform='translate(-50%,-50%) rotateY('+position.longitude+'deg) rotateX('+(-position.latitude)+'deg) translateZ('+radius+'px)';
-        sphere.appendChild(tile);
-        tileRecords.push({element:tile,longitude:position.longitude,latitude:position.latitude,photoIndex:photoIndex});
       });
       sphere.style.setProperty('--dome-radius',radius+'px');
     }
     buildSphere();
-
-    var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var rotX=0,rotY=0,velX=0,velY=0,dragging=false,moved=false,pointerId=null,pointerTarget=null;
-    var lastX=0,lastY=0,lastTime=0,startX=0,startY=0,tappedTile=null;
-    function facing(record){
+    function dotToView(record){
       var lon=record.longitude*Math.PI/180,lat=record.latitude*Math.PI/180;
       var x=Math.sin(lon)*Math.cos(lat),y=Math.sin(lat),z=Math.cos(lon)*Math.cos(lat);
       var ry=rotY*Math.PI/180,rx=rotX*Math.PI/180;
       var x1=x*Math.cos(ry)+z*Math.sin(ry),z1=-x*Math.sin(ry)+z*Math.cos(ry);
-      return y*Math.sin(rx)+z1*Math.cos(rx);
+      var y1=y*Math.cos(rx)-z1*Math.sin(rx),z2=y*Math.sin(rx)+z1*Math.cos(rx);
+      return z2;
     }
     function render(){
       var frontIndex=-1,frontScore=-Infinity;
       tileRecords.forEach(function(record,index){
-        var score=facing(record);
-        var shade=.55*(1-Math.max(0,Math.min(1,score)));
-        record.element.style.setProperty('--dome-shade',shade.toFixed(3));
+        var score=dotToView(record);
+        var visible=score>=Math.cos(80*Math.PI/180);
+        record.element.style.visibility=visible?'visible':'hidden';
+        record.element.style.setProperty('--dome-edge-shade',(.55*(1-Math.max(0,Math.min(1,score)))).toFixed(3));
         if(score>frontScore){frontScore=score;frontIndex=index}
       });
       tileRecords.forEach(function(record,index){
@@ -639,9 +642,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       raf=0;if(!active)return;
       var dt=lastFrame?Math.min(32,time-lastFrame):16;lastFrame=time;
       if(!dragging){
-        rotY+=velY*dt;rotX=Math.max(-30,Math.min(30,rotX+velX*dt));
+        rotY+=velY*dt;rotX=Math.max(-14,Math.min(14,rotX+velX*dt));
         velX*=Math.pow(.91,dt/16);velY*=Math.pow(.93,dt/16);
-        if(!reduceMotion&&Math.abs(velX)<.0015&&Math.abs(velY)<.0015)rotY+=.004*dt;
+        if(!reduceMotion&&Math.abs(velX)<.0015&&Math.abs(velY)<.0015)rotY+=.0025*dt;
       }
       render();
       if(!reduceMotion||Math.abs(velX)>.001||Math.abs(velY)>.001)raf=requestAnimationFrame(animate);
@@ -665,8 +668,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       var dx=e.clientX-lastX,dy=e.clientY-lastY;
       if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>5){moved=true;if(hint)hint.classList.add('is-hidden')}
       var now=performance.now(),elapsed=Math.max(1,now-lastTime);
-      rotY+=dx*.3;rotX=Math.max(-30,Math.min(30,rotX-dy*.26));
-      velY=(dx*.3)/elapsed;velX=(-dy*.26)/elapsed;
+      rotY+=dx*.22;rotX=Math.max(-14,Math.min(14,rotX-dy*.18));
+      velY=(dx*.22)/elapsed;velX=(-dy*.18)/elapsed;
       lastX=e.clientX;lastY=e.clientY;lastTime=now;
       render();if(moved)e.preventDefault();
     }
@@ -690,11 +693,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24
       if(tile&&!reduceMotion){tappedTile=tappedTile===tile?null:tile;render()}
     },true);
     window.addEventListener('resize',function(){
-      var wasActive=active;
-      buildSphere();
-      tappedTile=null;
-      render();
-      if(wasActive)startLoop();
+      buildSphere();tappedTile=null;render();
     },{passive:true});
     render();
   })();
